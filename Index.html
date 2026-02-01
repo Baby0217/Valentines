@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #container {
+      margin-top: 120px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    #yes {
+      transition: transform 0.2s ease;
+    }
+
+    #no {
+      position: absolute;
+    }
+
+    #result {
+      font-size: 32px;
+      color: hotpink;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="container">
+    <h1 id="question">Will you be my valentine? 💌</h1>
+    <button id="yes" onclick="sayYes()">Yes ❤️</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+
+    let scale = 1;
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+
+      // Make YES bigger every time NO runs
+      scale += 0.15;
+      yesButton.style.transform = `scale(${scale})`;
+    }
+
+    noButton.addEventListener("mouseover", moveNoButton);
+    noButton.addEventListener("click", moveNoButton);
+
+    function sayYes() {
+      document.getElementById("container").style.display = "none";
+      document.getElementById("result").innerHTML =
+        "YAYYYYY!!! 💖💖💖<br>Best. Valentine. Ever. 🥰😍💘";
+    }
+  </script>
+
+</body>
+</html>
